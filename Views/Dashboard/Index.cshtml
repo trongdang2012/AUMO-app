@@ -1,0 +1,62 @@
+@model test.Models.ChildProfile
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>📊 Dashboard</h1>
+        <button class="btn-back" onclick="location.href='/'">← Trang chủ</button>
+    </div>
+
+    <div class="dashboard-content">
+        @if (Model != null)
+        {
+            <div class="child-card">
+                <div class="child-avatar">
+                    <div class="avatar-placeholder">@Model.ChildName[0]</div>
+                </div>
+                <div class="child-info">
+                    <h2>@Model.ChildName</h2>
+                    <p>Tuổi: @Model.Age</p>
+                    <p>Chẩn đoán: @Model.Diagnosis</p>
+                </div>
+            </div>
+
+            <div class="skills-section">
+                <h3>📈 Tiến độ kỹ năng</h3>
+                @foreach (var skill in Model.SkillProgress)
+                {
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">@skill.SkillName</span>
+                            <span class="skill-percentage">@skill.ProgressPercentage%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: @skill.ProgressPercentage%"></div>
+                        </div>
+                        <div class="skill-stats">
+                            <p>Đã chơi: @skill.TotalGamesPlayed trò</p>
+                            <p>Điểm trung bình: @skill.AverageScore / 10</p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="location.href='/Dashboard/ParentDashboard'">👨‍👩‍👧 Phụ huynh</button>
+                <button class="btn-primary" onclick="location.href='/Dashboard/TeacherDashboard'">👨‍🏫 Giáo viên</button>
+            </div>
+        }
+        else
+        {
+            <p>Không có dữ liệu trẻ em</p>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Dashboard functionality
+    </script>
+}

@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Giác quan";
+}
+
+<div class="game-container sensory-game">
+    <div class="game-header">
+        <h1>🌈 Trò chơi nhận biết màu</h1>
+        <button class="btn-back" onclick="location.href='/'">← Quay lại</button>
+    </div>
+
+    <div class="game-content">
+        <div class="game-instruction">
+            <p>🎯 Chọn màu giống như màu được yêu cầu!</p>
+        </div>
+
+        <div class="sensory-game-area">
+            <div class="color-target">
+                <p>Hãy chọn màu này:</p>
+                <div id="targetColor" class="target-color"></div>
+            </div>
+
+            <div class="color-options">
+                <div class="color-btn" data-color="red"></div>
+                <div class="color-btn" data-color="blue"></div>
+                <div class="color-btn" data-color="green"></div>
+                <div class="color-btn" data-color="yellow"></div>
+                <div class="color-btn" data-color="purple"></div>
+                <div class="color-btn" data-color="orange"></div>
+            </div>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat-box">
+                <p>Điểm:</p>
+                <p id="sensoryScore" class="stat-value">0</p>
+            </div>
+            <div class="stat-box">
+                <p>Vòng:</p>
+                <p id="sensoryRound" class="stat-value">1</p>
+            </div>
+        </div>
+
+        <button class="btn-complete" onclick="completeSensoryGame()">Hoàn thành!</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/sensory.js"></script>
+}

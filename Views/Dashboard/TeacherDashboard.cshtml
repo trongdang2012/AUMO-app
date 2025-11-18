@@ -1,0 +1,74 @@
+@model List<test.Models.ChildProfile>
+@{
+    ViewData["Title"] = "Giáo viên Dashboard";
+}
+
+<div class="dashboard-container teacher-dashboard">
+    <div class="dashboard-header">
+        <h1>👨‍🏫 Giáo viên - Đánh giá & Báo cáo</h1>
+        <button class="btn-back" onclick="location.href='/Dashboard'">← Quay lại</button>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="teacher-stats">
+            <div class="stat-card">
+                <div class="stat-icon">👶</div>
+                <p class="stat-label">Tổng số trẻ</p>
+                <p class="stat-number">@Model.Count</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎮</div>
+                <p class="stat-label">Tổng trò chơi</p>
+                <p class="stat-number">@(Model.Sum(c => c.SkillProgress.Sum(s => s.TotalGamesPlayed)))</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <p class="stat-label">Điểm TB</p>
+                <p class="stat-number">@{var avgAll = Model.SelectMany(c => c.SkillProgress).Average(s => s.AverageScore);}<text>@avgAll.ToString("F1")</text></p>
+            </div>
+        </div>
+
+        <div class="teacher-reports">
+            <h3>📋 Báo cáo chi tiết</h3>
+            @foreach (var child in Model)
+            {
+                <div class="report-card">
+                    <div class="report-header">
+                        <h4>@child.ChildName</h4>
+                        <span class="diagnosis">@child.Diagnosis</span>
+                    </div>
+
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Kỹ năng</th>
+                                <th>Tiến độ</th>
+                                <th>Trò chơi</th>
+                                <th>Điểm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var skill in child.SkillProgress)
+                            {
+                                <tr>
+                                    <td>@skill.SkillName</td>
+                                    <td>@skill.ProgressPercentage%</td>
+                                    <td>@skill.TotalGamesPlayed</td>
+                                    <td>@skill.AverageScore / 10</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <button class="btn-view" onclick="location.href='/Dashboard/ChildDetail?id=@child.Id'">Chi tiết</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Teacher dashboard functionality
+    </script>
+}

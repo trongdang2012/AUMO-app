@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Vận động tinh";
+}
+
+<div class="game-container fine-motor-game">
+    <div class="game-header">
+        <h1>🎮 Kéo thả các hình</h1>
+        <button class="btn-back" onclick="location.href='/'">← Quay lại</button>
+    </div>
+
+    <div class="game-content">
+        <div class="game-instruction">
+            <p>🎯 Hãy kéo hình từ bên trái sang vị trí đúng ở bên phải!</p>
+        </div>
+
+        <div class="fine-motor-game-area">
+            <div class="shapes-container">
+                <div class="shape-item draggable" draggable="true" data-shape="circle">
+                    <div class="shape circle"></div>
+                </div>
+                <div class="shape-item draggable" draggable="true" data-shape="square">
+                    <div class="shape square"></div>
+                </div>
+                <div class="shape-item draggable" draggable="true" data-shape="triangle">
+                    <div class="shape triangle"></div>
+                </div>
+                <div class="shape-item draggable" draggable="true" data-shape="star">
+                    <div class="shape star">⭐</div>
+                </div>
+            </div>
+
+            <div class="drop-targets">
+                <div class="drop-slot" data-target="circle"></div>
+                <div class="drop-slot" data-target="square"></div>
+                <div class="drop-slot" data-target="triangle"></div>
+                <div class="drop-slot" data-target="star"></div>
+            </div>
+        </div>
+
+        <div class="score-display">
+            <p>Điểm: <span id="score">0</span> / 4</p>
+        </div>
+
+        <button class="btn-complete" onclick="completeFineMotor()">Hoàn thành!</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dragdrop.js"></script>
+    <script>
+        function completeFineMotor() {
+            const score = document.querySelectorAll('.drop-slot.filled').length;
+            location.href = '/Game/LevelComplete?gameType=FineMоtor&score=' + score + '&maxScore=4';
+        }
+    </script>
+}

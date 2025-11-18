@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Aumo - Trang chủ";
+}
+
+<div class="aumo-home-container">
+    <div class="aumo-header">
+        <h1 class="aumo-title">Xin chào Bé! 👋</h1>
+        <p class="aumo-subtitle">Hôm nay bé muốn chơi gì?</p>
+    </div>
+
+    <div class="aumo-game-menu">
+        <div class="game-card" onclick="location.href='/Game/FineMоtor'">
+            <div class="game-icon">✋</div>
+            <div class="game-name">Vận động tinh</div>
+            <div class="game-desc">Kéo thả đúng vị trí</div>
+        </div>
+
+        <div class="game-card" onclick="location.href='/Game/GrossMotor'">
+            <div class="game-icon">🏃</div>
+            <div class="game-name">Vận động thô</div>
+            <div class="game-desc">Trò chơi click phản xạ</div>
+        </div>
+
+        <div class="game-card" onclick="location.href='/Game/Sensory'">
+            <div class="game-icon">🌈</div>
+            <div class="game-name">Giác quan</div>
+            <div class="game-desc">Nhận biết màu sắc</div>
+        </div>
+
+        <div class="game-card" onclick="location.href='/Game/Test'">
+            <div class="game-icon">❓</div>
+            <div class="game-name">Kiểm tra</div>
+            <div class="game-desc">Mini test</div>
+        </div>
+    </div>
+
+    <div class="aumo-footer-menu">
+        <button class="btn-dashboard" onclick="location.href='/Dashboard'">📊 Dashboard</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Trang chủ script
+    </script>
+}

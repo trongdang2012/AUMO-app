@@ -1,0 +1,56 @@
+@model List<test.Models.ChildProfile>
+@{
+    ViewData["Title"] = "Phụ huynh Dashboard";
+}
+
+<div class="dashboard-container parent-dashboard">
+    <div class="dashboard-header">
+        <h1>👨‍👩‍👧 Phụ huynh - Theo dõi tiến độ</h1>
+        <button class="btn-back" onclick="location.href='/Dashboard'">← Quay lại</button>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="children-grid">
+            @foreach (var child in Model)
+            {
+                <div class="child-card-parent">
+                    <div class="card-header">
+                        <h3>@child.ChildName</h3>
+                        <span class="age-badge">@child.Age tuổi</span>
+                    </div>
+
+                    <div class="stats-mini">
+                        <div class="stat">
+                            <span class="label">Tổng trò chơi</span>
+                            <span class="value">@(child.SkillProgress.Sum(s => s.TotalGamesPlayed))</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Điểm trung bình</span>
+                            <span class="value">@{var avg = child.SkillProgress.Average(s => s.AverageScore);}<text>@avg.ToString("F1")/10</text></span>
+                        </div>
+                    </div>
+
+                    <div class="skills-mini">
+                        @foreach (var skill in child.SkillProgress)
+                        {
+                            <div class="skill-mini">
+                                <p>@skill.SkillName: @skill.ProgressPercentage%</p>
+                                <div class="progress-bar-mini">
+                                    <div class="progress-fill-mini" style="width: @skill.ProgressPercentage%"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <button class="btn-view" onclick="location.href='/Dashboard/ChildDetail?id=@child.Id'">Xem chi tiết</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Parent dashboard functionality
+    </script>
+}

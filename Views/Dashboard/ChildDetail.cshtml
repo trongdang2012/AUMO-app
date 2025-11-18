@@ -1,0 +1,60 @@
+@model test.Models.ChildProfile
+@{
+    ViewData["Title"] = "Chi tiết trẻ";
+}
+
+<div class="dashboard-container child-detail">
+    <div class="dashboard-header">
+        <h1>📋 Chi tiết - @Model.ChildName</h1>
+        <button class="btn-back" onclick="history.back()">← Quay lại</button>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="detail-header">
+            <div class="avatar-large">
+                @Model.ChildName[0]
+            </div>
+            <div class="info-section">
+                <h2>@Model.ChildName</h2>
+                <p><strong>Tuổi:</strong> @Model.Age</p>
+                <p><strong>Ngày sinh:</strong> @Model.DateOfBirth.ToString("dd/MM/yyyy")</p>
+                <p><strong>Chẩn đoán:</strong> @Model.Diagnosis</p>
+                <p><strong>Tham gia từ:</strong> @Model.CreatedDate.ToString("dd/MM/yyyy")</p>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <h3>📈 Tiến độ kỹ năng chi tiết</h3>
+            <div class="skills-detailed">
+                @foreach (var skill in Model.SkillProgress)
+                {
+                    <div class="skill-detail-card">
+                        <div class="skill-name">@skill.SkillName</div>
+                        <div class="skill-progress-large">
+                            <div class="progress-bar-large">
+                                <div class="progress-fill-large" style="width: @skill.ProgressPercentage%"></div>
+                            </div>
+                            <span class="progress-text">@skill.ProgressPercentage%</span>
+                        </div>
+                        <div class="skill-details">
+                            <p>Trò chơi đã chơi: @skill.TotalGamesPlayed</p>
+                            <p>Điểm trung bình: @skill.AverageScore / 10</p>
+                            <p>Cập nhật lần cuối: @skill.LastUpdated.ToString("dd/MM/yyyy HH:mm")</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-primary" onclick="location.href='/'">🎮 Chơi trò chơi</button>
+            <button class="btn-secondary" onclick="location.href='/Dashboard'">📊 Về Dashboard</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Child detail functionality
+    </script>
+}

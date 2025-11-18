@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Level Complete";
+}
+
+<div class="game-container level-complete">
+    <div class="complete-card">
+        <div class="complete-header">
+            <div class="trophy-icon">🏆</div>
+            <h1>Tuyệt vời!</h1>
+            <p class="complete-subtitle">Bé đã hoàn thành thành công!</p>
+        </div>
+
+        <div class="score-section">
+            <div class="score-display">
+                <p class="score-label">Điểm số</p>
+                <p class="score-value">@ViewBag.Score / @ViewBag.MaxScore</p>
+                <p class="score-percent">@ViewBag.Percentage%</p>
+            </div>
+
+            <div class="rating-section">
+                @if (ViewBag.Percentage >= 80)
+                {
+                    <p class="rating excellent">⭐⭐⭐ Xuất sắc!</p>
+                }
+                else if (ViewBag.Percentage >= 60)
+                {
+                    <p class="rating good">⭐⭐ Tốt!</p>
+                }
+                else
+                {
+                    <p class="rating fair">⭐ Cố gắng lên!</p>
+                }
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-again" onclick="location.href='/'">🎮 Chơi lại</button>
+            <button class="btn-home" onclick="location.href='/Dashboard'">📊 Xem thành tích</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        window.addEventListener('load', function() {
+            document.querySelector('.complete-card').classList.add('show');
+        });
+    </script>
+}
